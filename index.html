@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscripciones - La Bombonera</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Librerías para QR y Generación de Imagen -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+    <!-- Audio de ambiente -->
+    <audio id="audioAniversario" loop muted playsinline hidden>
+        <source src="Audio.mp4" type="audio/mpeg">
+    </audio>
+
+    <div class="app-container">
+        <!-- Formulario de Inscripción -->
+        <section id="seccion-registro" class="glass-card">
+            <h2>📝 Inscripción 4° Aniversario</h2>
+            <span class="texto-azul-bombonera">"LA BOMBONERA DE RIO SECO"</span>
+            <form id="form-inscripcion">
+                <input type="text" id="inputEquipo" placeholder="Nombre del Equipo" required>
+                <input type="text" id="inputDelegado" placeholder="Nombre del Delegado" required>
+                <select id="selectCategoria">
+                    <option value="Libre">Categoría Libre</option>
+                    <option value="femenino">Femenino</option>
+                    <option value="Juvenil">Juvenil</option>
+                </select>
+                <div class="pago-simulacion">
+                    <p>Monto a pagar: <strong>S/ 100.00</strong></p>
+                    <input type="text" placeholder="Número de Tarjeta (Simulación)" maxlength="16">
+                </div>
+                <button type="button" onclick="procesarPago()">PAGAR E INSCRIBIRSE</button>
+            </form>
+        </section>
+
+        <!-- Ficha Generada (Oculta hasta el pago) -->
+        <section id="seccion-ficha" class="hidden">
+            <div id="ficha-digital" class="ficha-container">
+                <div class="glass-shine"></div>
+                <div class="aniversario-badge">🏆 4° ANIVERSARIO 🏆</div>
+                <header class="ficha-header">
+                    <h1>LA BOMBONERA DE RIO SECO</h1>
+                    <p id="txtFecha"></p>
+                </header>
+                <div class="ficha-body">
+                    <h3 id="resEquipo">EQUIPO</h3>
+                    <p>Delegado: <span id="resDelegado"></span></p>
+                    <p>Categoría: <span id="resCat"></span></p>
+                    <div id="qrcode"></div>
+                    <div class="stamp">PAGADO</div>
+                </div>
+            </div>
+                    <!-- El botón debe estar AQUÍ, fuera del div anterior -->
+                <button class="btn-descarga" onclick="descargarFicha()">
+                    Descargar Ficha Oficial
+                </button>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

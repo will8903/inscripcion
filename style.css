@@ -1,0 +1,238 @@
+:root {
+    --azul: #003566;
+    --oro: #ffc300;
+    --blanco: rgba(255, 255, 255, 0.9);
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: repeating-linear-gradient(90deg, #2e7d32, #2e7d32 45px, #388e3c 45px, #388e3c 90px);
+    display: flex;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 850px; /* Ancho máximo para pantallas grandes */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Color Azul Oficial */
+.texto-azul-bombonera {
+    color: #003566; /* El azul profundo solicitado */
+    font-weight: 900;
+    text-align: center;
+    text-transform: uppercase;
+    display: block; /* Para que aparezca en su propia línea si lo deseas */
+    margin-top: 10px;
+    text-shadow: 1px 1px 0px rgba(0,0,0,0.1); /* Un pequeño relieve */
+}
+
+/* Ajuste para el resto del encabezado */
+.aniversario-header h2 {
+    color: #333; /* El resto del texto en un color neutro */
+    font-size: 1.4rem;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Estilos de la tarjeta (Glassmorphism) */
+.glass-card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 450px;
+    margin: auto;
+    border: 1px solid rgba(0, 53, 102, 0.2);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+button {
+    background: var(--azul);
+    color: var(--oro);
+    width: 100%;
+    padding: 15px;
+    border: none;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-descarga {
+    background: #003566;
+    color: #ffc300;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    font-weight: bold;
+    border-radius: 0 0 15px 15px; /* Mantiene las esquinas redondeadas abajo */
+    cursor: pointer;
+    
+    /* EL CAMBIO CLAVE: */
+    margin-top: 20px; 
+    
+    /* Opcional: Separarlo también del borde inferior de la pantalla */
+    margin-bottom: 30px; 
+    
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #001d3d;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Estilos de la Ficha (Versión compacta para móvil) */
+.ficha-container {
+    width: 320px;
+    background: white;
+    border: 5px solid var(--azul);
+    border-radius: 15px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.ficha-header {
+    background: var(--azul);
+    color: var(--oro);
+    padding: 15px;
+    font-size: 10px;
+}
+
+.aniversario-badge {
+    background: var(--oro);
+    color: var(--azul);
+    font-weight: bold;
+    padding: 5px;
+}
+
+.stamp {
+    border: 3px solid #d32f2f;
+    color: #d32f2f;
+    display: inline-block;
+    padding: 5px;
+    transform: rotate(-10deg);
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#qrcode {
+    display: flex;
+    justify-content: center;
+    margin: 15px 0;
+}
+
+/* --- RESPONSIVE DESIGN --- */
+
+/* 1. Tablets Grandes (900px) */
+@media (max-width: 900px) {
+    .app-container {
+        max-width: 750px;
+    }
+    h2 { font-size: 1.5rem; }
+}
+
+/* 2. Tablets Pequeñas / iPads (780px) */
+@media (max-width: 780px) {
+    .app-container {
+        max-width: 600px;
+    }
+    .glass-card {
+        padding: 20px;
+    }
+    input, select, button {
+        padding: 12px;
+        font-size: 1rem;
+    }
+}
+
+/* 3. Smartphones Grandes (600px) */
+@media (max-width: 600px) {
+    body { padding: 10px; }
+    
+    .app-container {
+        max-width: 100%;
+    }
+    
+    .ficha-container {
+        width: 100%; /* La ficha ocupa el ancho disponible */
+        max-width: 320px;
+        border-width: 3px;
+    }
+
+    .info-principal span {
+        font-size: 1.4rem; /* Texto un poco más pequeño para que no se corte */
+    }
+    
+    h2 { font-size: 1.3rem; text-align: center; }
+
+    .app-container { width: 90%; }
+}
+
+/* 4. Smartphones Pequeños (450px) - Optimización Extrema */
+@media (max-width: 450px) {
+    .glass-card {
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .aniversario-badge {
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+    }
+
+    .ficha-header h1 {
+        font-size: 1rem;
+    }
+
+    .info-detalles th, .info-detalles td {
+        padding: 8px;
+        font-size: 0.75rem;
+    }
+
+    button {
+        padding: 18px; /* Botón más grande para facilitar el toque con el pulgar */
+        font-size: 0.9rem;
+    }
+
+    .honor-text {
+        font-size: 0.6rem;
+    }
+
+    .aniversario-header h2{
+        font-size: 1.1rem;
+    }
+
+    .texto-azul-bombonera {
+        font-size: 1.2rem;
+    }
+}
